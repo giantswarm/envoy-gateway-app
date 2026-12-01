@@ -42,3 +42,12 @@ spec:
             - port: {{ .port | int | toString | quote }}
               protocol: TCP
             {{- end }}
+    {{- if .Values.topologyInjector.enabled }}
+    - fromEntities:
+        - kube-apiserver
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "9443"
+              protocol: TCP
+    {{- end }}

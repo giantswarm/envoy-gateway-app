@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove Kong from the performance tests and the `perf-report` skill. The `keyauth` suite now runs against Envoy Gateway only.
 
+### Fixed
+
+- Allow the API server to reach the topology injector webhook, which timed out and delayed scheduling of every proxy pod by 10s.
+
 ## [1.10.5] - 2026-11-03
 
 ### Changed

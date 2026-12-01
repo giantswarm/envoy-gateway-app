@@ -102,7 +102,7 @@ new file mode 100644
 index 0000000..a44b6ee
 --- /dev/null
 +++ b/helm/envoy-gateway/templates/envoy-gateway-cnp.yaml
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,53 @@
 +---
 +apiVersion: "cilium.io/v2"
 +kind: CiliumNetworkPolicy
@@ -147,6 +147,15 @@ index 0000000..a44b6ee
 +            - port: {{ .port | int | toString | quote }}
 +              protocol: TCP
 +            {{- end }}
++    {{- if .Values.topologyInjector.enabled }}
++    - fromEntities:
++        - kube-apiserver
++        - remote-node
++      toPorts:
++        - ports:
++            - port: "9443"
++              protocol: TCP
++    {{- end }}
 diff --git a/helm/envoy-gateway/templates/envoy-gateway-netpol.yaml b/helm/envoy-gateway/templates/envoy-gateway-netpol.yaml
 new file mode 100644
 index 0000000..9d9049d
