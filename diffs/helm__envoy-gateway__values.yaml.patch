@@ -1,5 +1,5 @@
 diff --git a/vendor/gateway-helm/values.yaml b/helm/envoy-gateway/values.yaml
-index db9b0a4..1787be3 100644
+index a72e6be..4d8fe2a 100644
 --- a/vendor/gateway-helm/values.yaml
 +++ b/helm/envoy-gateway/values.yaml
 @@ -2,7 +2,7 @@
@@ -15,8 +15,8 @@ index db9b0a4..1787be3 100644
    images:
      envoyGateway:
        # -- Full image for the Envoy Gateway control plane Deployment installed by this chart.
--      image: docker.io/envoyproxy/gateway:v1.9.3
-+      image: gsoci.azurecr.io/giantswarm/envoyproxy-gateway:v1.9.3
+-      image: docker.io/envoyproxy/gateway:v1.10.0
++      image: gsoci.azurecr.io/giantswarm/envoyproxy-gateway:v1.10.0
        # -- Image pull policy for the Envoy Gateway control plane Deployment.
        # Default behavior: latest images will be Always else IfNotPresent.
        pullPolicy: IfNotPresent
@@ -34,7 +34,7 @@ index db9b0a4..1787be3 100644
        # control plane Deployment image. If not specified, the default image built into
        # `envoy-gateway` is used.
 -      image: ""
-+      image: "gsoci.azurecr.io/giantswarm/envoy:distroless-v1.39.6"
++      image: "gsoci.azurecr.io/giantswarm/envoy:distroless-v1.40.2"
        # -- Image pull policy for the managed Envoy Proxy data plane.
        # Default behavior: IfNotPresent.
 -      pullPolicy: ""
@@ -164,16 +164,16 @@ index db9b0a4..1787be3 100644
      # Additional volumeMounts on the deployment definition.
      extraVolumeMounts: []
      # - name: foo
-@@ -145,7 +154,7 @@ deployment:
-     # - name: foo
-     #   configMap:
-     #     name: myconfigmap
+@@ -154,7 +163,7 @@ deployment:
+     extraContainers: []
+     # - name: sidecar
+     #   image: my-sidecar:latest
 -    securityContext:
 +    securityContext:  # @schema skipProperties: true; additionalProperties: true
        runAsNonRoot: true
        runAsGroup: 65532
        runAsUser: 65532
-@@ -156,22 +165,30 @@ deployment:
+@@ -165,22 +174,30 @@ deployment:
  service:
    # If set to PreferClose, the Envoy fleet will prioritize connecting to the Envoy Gateway pods that are topologically closest to them.
    trafficDistribution: ""
@@ -211,7 +211,7 @@ index db9b0a4..1787be3 100644
      gateway:
        controllerName: gateway.envoyproxy.io/gatewayclass-controller
      provider:
-@@ -192,24 +209,29 @@ kubernetesClusterDomain: cluster.local
+@@ -201,24 +218,29 @@ kubernetesClusterDomain: cluster.local
  # -- Certgen is used to generate the certificates required by EnvoyGateway. If you want to construct a custom certificate, you can generate a custom certificate through Cert-Manager before installing EnvoyGateway. Certgen will not overwrite the custom certificate. Please do not manually modify `values.yaml` to disable certgen, it may cause EnvoyGateway OIDC,OAuth2,etc. to not work as expected.
  certgen:
    job:
@@ -249,7 +249,7 @@ index db9b0a4..1787be3 100644
        allowPrivilegeEscalation: false
        capabilities:
          drop:
-@@ -222,9 +244,42 @@ certgen:
+@@ -231,9 +253,42 @@ certgen:
        seccompProfile:
          type: RuntimeDefault
    rbac:

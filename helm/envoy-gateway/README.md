@@ -52,13 +52,13 @@ To uninstall the chart:
 |-----|------|---------|-------------|
 | global.imageRegistry | string | `"gsoci.azurecr.io"` | Global override for image registry |
 | global.imagePullSecrets | list | `[]` | Global override for image pull secrets |
-| global.images.envoyGateway.image | string | `"gsoci.azurecr.io/giantswarm/envoyproxy-gateway:v1.9.3"` | Full image for the Envoy Gateway control plane Deployment installed by this chart. |
+| global.images.envoyGateway.image | string | `"gsoci.azurecr.io/giantswarm/envoyproxy-gateway:v1.10.0"` | Full image for the Envoy Gateway control plane Deployment installed by this chart. |
 | global.images.envoyGateway.pullPolicy | string | `"IfNotPresent"` | Image pull policy for the Envoy Gateway control plane Deployment. Default behavior: latest images will be Always else IfNotPresent. |
 | global.images.envoyGateway.pullSecrets | list | `[]` | Pull secrets for the Envoy Gateway control plane Deployment. |
 | global.images.ratelimit.image | string | `"gsoci.azurecr.io/giantswarm/envoyproxy-ratelimit:5ae0682e"` |  |
 | global.images.ratelimit.pullPolicy | string | `"IfNotPresent"` |  |
 | global.images.ratelimit.pullSecrets | list | `[]` |  |
-| global.images.envoyProxy.image | string | `"gsoci.azurecr.io/giantswarm/envoy:distroless-v1.39.6"` | Full image for the managed Envoy Proxy data plane. This updates the generated `envoyProxy` config and does not change the `envoy-gateway` control plane Deployment image. If not specified, the default image built into `envoy-gateway` is used. |
+| global.images.envoyProxy.image | string | `"gsoci.azurecr.io/giantswarm/envoy:distroless-v1.40.2"` | Full image for the managed Envoy Proxy data plane. This updates the generated `envoyProxy` config and does not change the `envoy-gateway` control plane Deployment image. If not specified, the default image built into `envoy-gateway` is used. |
 | global.images.envoyProxy.pullPolicy | string | `"IfNotPresent"` | Image pull policy for the managed Envoy Proxy data plane. Default behavior: IfNotPresent. |
 | global.images.envoyProxy.pullSecrets | list | `[]` | Pull secrets for the managed Envoy Proxy data plane. |
 | commonLabels | object | `{}` | Labels to apply to all resources |
@@ -129,6 +129,8 @@ To uninstall the chart:
 | deployment.pod.nodeSelector | object | `{}` |  |
 | deployment.pod.extraVolumeMounts | list | `[]` |  |
 | deployment.pod.extraVolumes | list | `[]` |  |
+| deployment.pod.initContainers | list | `[]` | Additional init containers on the deployment definition. Also used for native sidecars (an init container with restartPolicy: Always). |
+| deployment.pod.extraContainers | list | `[]` | Additional sidecar containers on the deployment definition. |
 | deployment.pod.securityContext.runAsNonRoot | bool | `true` |  |
 | deployment.pod.securityContext.runAsGroup | int | `65532` |  |
 | deployment.pod.securityContext.runAsUser | int | `65532` |  |

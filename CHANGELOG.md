@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update Envoy Gateway to [v1.10.0](https://gateway.envoyproxy.io/news/releases/notes/v1.10.0). See the upstream release notes for breaking changes.
+- Update Envoy Proxy image to `distroless-v1.40.2`.
+- Expose upstream support for extra init and sidecar containers on the controller.
 - Prepare for generated CI: the values schema is generated from annotated values and kept out of the upstream sync, and free-form upstream objects stay open.
 
 ### Removed
