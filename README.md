@@ -2,7 +2,7 @@
 
 # Envoy Gateway chart
 
-Giant Swarm offers an envoy-gateway app that can be installed in workload clusters. Here, we define the envoy-gateway chart using its templates and default configuration.
+Giant Swarm offers an envoy-gateway app that you can install in workload clusters. Here, we define the envoy-gateway chart using its templates and default configuration.
 
 **What is this app?**
 
