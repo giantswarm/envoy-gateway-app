@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-02
+
 ### Changed
 
 - Update Envoy Gateway to [v1.10.0](https://gateway.envoyproxy.io/news/releases/notes/v1.10.0). See the upstream release notes for breaking changes.
@@ -265,7 +267,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Set requests and limits for certgen Job
 - Improve security for PSS compliance
 
-[Unreleased]: https://github.com/giantswarm/envoy-gateway-app/compare/v1.10.5...HEAD
+[Unreleased]: https://github.com/giantswarm/envoy-gateway-app/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/giantswarm/envoy-gateway-app/compare/v1.10.5...v1.11.0
 [1.10.5]: https://github.com/giantswarm/envoy-gateway-app/compare/v1.10.4...v1.10.5
 [1.10.4]: https://github.com/giantswarm/envoy-gateway-app/compare/v1.10.3...v1.10.4
 [1.10.3]: https://github.com/giantswarm/envoy-gateway-app/compare/v1.10.2...v1.10.3
