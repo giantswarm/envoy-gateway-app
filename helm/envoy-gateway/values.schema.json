@@ -252,11 +252,19 @@
                                 }
                             }
                         },
+                        "extraContainers": {
+                            "type": "array",
+                            "description": "Additional sidecar containers on the deployment definition."
+                        },
                         "extraVolumeMounts": {
                             "type": "array"
                         },
                         "extraVolumes": {
                             "type": "array"
+                        },
+                        "initContainers": {
+                            "type": "array",
+                            "description": "Additional init containers on the deployment definition. Also used for native sidecars (an init container with restartPolicy: Always)."
                         },
                         "labels": {
                             "type": "object",
