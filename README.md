@@ -61,6 +61,7 @@ This app only provides the Envoy Gateway controller and doesn't include any Gate
 
 | Envoy Gateway App | Envoy Gateway | Gateway API CRDs |
 | --- | --- | --- |
+| 1.11.x | 1.10.x | v1.6.1 |
 | 1.10.x | 1.9.x | v1.6.1 |
 | 1.9.x | 1.8.x | v1.5.1 |
 | 1.8.x | 1.8.x | v1.5.1 |
