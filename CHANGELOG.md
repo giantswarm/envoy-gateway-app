@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Update Envoy Gateway to [v1.10.1](https://gateway.envoyproxy.io/news/releases/notes/v1.10.1), which fixes ten upstream security advisories. `DynamicResolver` backends can no longer reach loopback and link-local addresses, and the rate limit service now requires the client certificate issued by Envoy Gateway.
+- Update the rate limit image to `a7a61514`.
+
 ## [1.11.0] - 2026-12-02
 
 ### Changed
